@@ -2,7 +2,7 @@ module github.com/MarkRosemaker/openapi-edit
 
 go 1.27
 
-require github.com/MarkRosemaker/openapi v0.0.0-20261209133355-24b8278f641f
+require github.com/MarkRosemaker/openapi v0.0.0-20261209230456-ca9f5a0a1d66
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
