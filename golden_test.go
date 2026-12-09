@@ -14,11 +14,11 @@ import (
 	edit "github.com/MarkRosemaker/openapi-edit"
 )
 
-// load reads a document from testdata.
-func load(t *testing.T, name string) *openapi.Document {
+// loadBefore reads testdata/before.json.
+func loadBefore(t *testing.T) *openapi.Document {
 	t.Helper()
 
-	doc, err := openapi.LoadFromFile("testdata/" + name)
+	doc, err := openapi.LoadFromFile("testdata/before.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -56,7 +56,7 @@ func isNested(s *openapi.Schema) bool { return s.Type == openapi.TypeArray && s.
 func TestEdit_Golden(t *testing.T) {
 	t.Parallel()
 
-	doc := load(t, "before.json")
+	doc := loadBefore(t)
 
 	for _, step := range []struct {
 		name string
@@ -172,7 +172,7 @@ func TestEdit_Errors(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 
-			doc := load(t, "before.json")
+			doc := loadBefore(t)
 			before := toJSON(t, doc)
 
 			if err := tc.edit(doc); !tc.want(err) {
@@ -211,14 +211,14 @@ func TestEdit_SameAsOneByOne(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			want := load(t, "before.json")
+			want := loadBefore(t)
 			for _, oldName := range slices.Sorted(maps.Keys(tc.to)) {
 				if err := tc.one(want, oldName, tc.to[oldName]); err != nil {
 					t.Fatal(err)
 				}
 			}
 
-			got := load(t, "before.json")
+			got := loadBefore(t)
 			if err := tc.batch(got, tc.to); err != nil {
 				t.Fatal(err)
 			}
@@ -236,7 +236,7 @@ func TestExtractSchema_FirstInDocumentOrder(t *testing.T) {
 	t.Parallel()
 
 	for range 20 {
-		doc := load(t, "before.json")
+		doc := loadBefore(t)
 		if err := edit.ExtractSchema(doc, "List", isList); err != nil {
 			t.Fatal(err)
 		}
