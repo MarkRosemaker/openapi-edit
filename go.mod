@@ -2,16 +2,16 @@ module github.com/MarkRosemaker/openapi-edit
 
 go 1.27
 
-require github.com/MarkRosemaker/openapi v0.0.0-20261209230456-ca9f5a0a1d66
+require github.com/MarkRosemaker/openapi v0.0.0-20261210170657-644b4cf27455
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
-	github.com/MarkRosemaker/errpath v0.0.0-20261209150618-2dd485f52353 // indirect
-	github.com/MarkRosemaker/json2yaml v0.0.0-20261209150629-3709140f2747 // indirect
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261209150631-6517a100f848 // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261209150725-560194fd7e9d // indirect
-	github.com/MarkRosemaker/yaml v0.0.0-20261209150852-4080d06f4b6b // indirect
-	github.com/MarkRosemaker/yaml2json v0.0.0-20261209150629-9ab7272a6968 // indirect
-	github.com/go-api-libs/types v0.0.0-20261209150618-07fd588e9b89 // indirect
+	github.com/MarkRosemaker/errpath v0.0.0-20261210170348-cda417162b63 // indirect
+	github.com/MarkRosemaker/json2yaml v0.0.0-20261210170349-bcd2c1127d65 // indirect
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261210170349-2d6fd6a9fd8c // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261210170439-9401509d5af5 // indirect
+	github.com/MarkRosemaker/yaml v0.0.0-20261210170536-9b896b41ba4d // indirect
+	github.com/MarkRosemaker/yaml2json v0.0.0-20261210170349-a62ec2e50273 // indirect
+	github.com/go-api-libs/types v0.0.0-20261210170348-de58b310453c // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
