@@ -40,6 +40,12 @@ func TestTrimExample(t *testing.T) {
 			want:     `[1,2]`,
 		},
 		{
+			name:     "a field null in most elements keeps one element that sets it",
+			v:        `[{"a":1,"s":null},{"a":2,"s":null},{"a":3,"s":"ac"}]`,
+			maxItems: 2,
+			want:     `[{"a":1,"s":null},{"a":3,"s":"ac"}]`,
+		},
+		{
 			name:     "a value that is sometimes a number and sometimes a string survives",
 			v:        `[1,2,3,"Infinity",4]`,
 			maxItems: 2,
