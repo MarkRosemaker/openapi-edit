@@ -94,7 +94,9 @@ func TestTrimExample(t *testing.T) {
 func TestTrimExample_InvalidJSON(t *testing.T) {
 	t.Parallel()
 
-	if _, err := edit.TrimExample(jsontext.Value(`{not json`), 3); err == nil {
-		t.Fatal("expected an error")
+	for _, v := range []string{`{not json`, ``, `[1] 2`, `{"a":1}}`} {
+		if got, err := edit.TrimExample(jsontext.Value(v), 3); err == nil {
+			t.Errorf("%q: expected an error, got %s", v, got)
+		}
 	}
 }

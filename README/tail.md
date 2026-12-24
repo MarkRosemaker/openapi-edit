@@ -6,19 +6,24 @@ node being changed.
 
 **In scope**
 
-- ✅ Renaming a component and rewriting every reference to it (`RenameSchema`,
+- ✅ Renaming a component schema and rewriting every reference to it (`RenameSchema`,
   `RenameSchemas`)
-- ✅ Repointing every reference to a duplicate component onto the one that
+- ✅ Repointing every reference to a duplicate schema onto the one that
   survives, and removing the duplicate (`RedirectSchema`, `RedirectSchemas`)
 - ✅ Moving inline definitions into `components`, replacing each with a reference (`ExtractSchema`), and
   referring to a component (`SchemaRef`)
-- ✅ Renaming every component by a rule, such as dropping a suffix (`RenameSchemasFunc`)
-- ✅ Counting the references to each component (`CountReferences`), and
+- ✅ Renaming every component schema by a rule, such as dropping a suffix (`RenameSchemasFunc`)
+- ✅ Counting the references to each schema (`CountReferences`), and
   describing them where they are used (`DescribeReferences`)
 - ✅ Removing the components an edit left without a reference
   (`RemoveUnreferenced`)
+- ✅ Shortening the examples of every schema (`TrimSchemaExamples`), or one of your own
+  (`TrimExample`)
 - ✅ Reaching every schema of a document, for a change of your own
   (`WalkSchemas`)
+
+The other kinds of components, such as responses and parameters, are on the
+[roadmap](docs/roadmap.md).
 
 **Out of scope**
 
