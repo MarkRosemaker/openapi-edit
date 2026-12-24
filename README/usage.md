@@ -75,7 +75,7 @@ if err := edit.RedirectSchema(doc, "GetPetOkResponse", "Pet", ""); err != nil {
 combination of content:
 
 1. It finds every `$ref` in the document whose value is
-   `"#/components/schemas/GetPetOkResponse"` (via the same [`walkSchemas`]
+   `"#/components/schemas/GetPetOkResponse"` (via the same `WalkSchemas`
    traversal `RenameSchema` uses) and rewrites each one to
    `"#/components/schemas/Pet"`, now resolving to `Pet`. A discriminator's
    `mapping` value naming `GetPetOkResponse`, by name or by reference, is
@@ -179,6 +179,22 @@ removed := edit.RemoveUnreferenced(doc, "PageAllOf0", "PageAllOf1")
 It repeats until each name that remains is referred to, since removing one can
 leave another without a reference. A component not among the names stays,
 referred to or not, since a specification may define one only to document it.
+
+### Trimming examples
+
+`TrimSchemaExamples` cuts every list in the examples of a document's schemas down to the
+number of elements you give, or to three for 0. It does not simply keep the first ones:
+elements that differ in their fields, or in what kind of value they are, come first, so an
+example still shows a field that only some elements have:
+
+```go
+// [{"a":1},{"a":2},{"a":3,"b":4}] becomes [{"a":1},{"a":3,"b":4}]
+if err := edit.TrimSchemaExamples(doc, 2); err != nil {
+    log.Fatal(err)
+}
+```
+
+`TrimExample` does the same to a single JSON value.
 
 ### Reaching every schema
 

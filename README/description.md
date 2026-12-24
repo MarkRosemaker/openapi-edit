@@ -11,5 +11,6 @@ logo:
 change where touching one place obliges you to touch several others, and forgetting
 one leaves a document that no longer resolves.
 
-> **Status: early.** The scope below is settled and operations arrive one at a
-> time, as each earns its place. `RenameSchema`, `RedirectSchema` and `ExtractSchema` are the first.
+It is for Go programs that change a specification: by hand-written code, or as a step
+of a tool. The [scope](#scope) is settled, and operations arrive one at a time, as each
+earns its place.
